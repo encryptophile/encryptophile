@@ -1,0 +1,17 @@
+---
+interface Props { title: string; description?: string; }
+const { title, description = 'Learn encryption. Use tools that respect you.' } = Astro.props;
+import '../styles/global.css';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+</head>
+<body class="min-h-screen" style="background: var(--bg); color: var(--text); font-family: system-ui, sans-serif;">
+  <slot />
+</body>
+</html>
