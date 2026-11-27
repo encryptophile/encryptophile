@@ -1,10 +1,119 @@
 ---
 import Base from '../../layouts/Base.astro';
 ---
-<Base title="Coming soon — encryptophile">
-  <section class="max-w-[780px] mx-auto text-center py-24">
-    <span class="chip">// status: in_development</span>
-    <h1 class="text-4xl font-extrabold mt-6">Under construction</h1>
-    <p class="mt-4 text-lg" style="color: var(--dim);">This tool is being forged. Check back soon.</p>
+<Base title="Strength Analyzer — encryptophile" description="Pattern-aware password strength analysis with entropy scoring — runs entirely in your browser.">
+  <section class="max-w-[860px] mx-auto py-14">
+    <span class="chip">// TOOL-03 · analyze()</span>
+    <h1 class="text-4xl font-extrabold mt-4">Strength Analyzer</h1>
+    <p class="mt-3 text-lg" style="color: var(--dim);">Paste a password. It's scored locally with pattern-aware entropy math — nothing is transmitted.</p>
+
+    <div class="card p-7 mt-8">
+      <input id="pwInput" type="password" placeholder="type or paste a password…" autocomplete="off"
+             class="w-full rounded-md px-4 py-3 text-[16px] outline-none focus:border-[color:var(--purple)] transition-colors"
+             style="border: 1px solid var(--edge); background: rgba(1,1,4,.7); color: var(--text); font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;" />
+      <div class="flex justify-between mt-2 text-[13px]">
+        <label style="color: var(--dim);"><input id="showToggle" type="checkbox" class="accent-[#6d28d9]" /> show plaintext</label>
+        <button id="clearBtn" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;" class="underline decoration-dotted">clear()</button>
+      </div>
+
+      <!-- gauge -->
+      <div class="mt-7 mb-7">
+        <div class="flex justify-between items-baseline mb-2">
+          <span id="scoreLabel" class="text-[15px] font-bold" style="color: var(--dim);">— awaiting input —</span>
+          <span id="entropyLabel" class="text-[13px]" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">entropy: —</span>
+        </div>
+        <div class="h-3 rounded-full overflow-hidden" style="background: var(--line);">
+          <div id="scoreBar" class="h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <p id="crackLabel" class="mt-2 text-[13px]" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;"></p>
+      </div>
+
+      <!-- warnings / suggestions -->
+      <div id="feedback" class="hidden grid gap-2"></div>
+    </div>
+
+    <p class="mt-5 text-[13px]" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">
+      // analysis happens locally via zxcvbn-ts with bundled dictionaries — no requests, no logging
+    </p>
   </section>
+
+  <script>
+    import { ZxcvbnFactory, Options } from '@zxcvbn-ts/core';
+    import { adjacencyGraphs } from '@zxcvbn-ts/language-common';
+    import { dictionary, translations } from '@zxcvbn-ts/language-en';
+
+    Options.setOptions({ dictionary: { ...dictionary }, adjacencyGraphs, translations });
+    const zxcvbn = new ZxcvbnFactory().create();
+
+    const $ = (id) => document.getElementById(id);
+    const LEVELS = [
+      { label: 'VERY WEAK', color: '#e879f9', bg: 'linear-gradient(90deg, #e879f9, #c4b5fd)' },
+      { label: 'WEAK', color: '#e879f9', bg: 'linear-gradient(90deg, #e879f9, #9d7bf5)' },
+      { label: 'FAIR', color: '#9d7bf5', bg: 'linear-gradient(90deg, #9d7bf5, #6d28d9)' },
+      { label: 'STRONG', color: '#5eead4', bg: 'linear-gradient(90deg, #6d28d9, #5eead4)' },
+      { label: 'VERY STRONG', color: '#5eead4', bg: 'linear-gradient(90deg, #5eead4, #5eead4)' },
+    ];
+
+    function humanGuesses(n) {
+      if (n < 1e3) return n.toFixed(0) + ' guesses';
+      const units = [[1e15, 'quadrillion'], [1e12, 'trillion'], [1e9, 'billion'], [1e6, 'million']];
+      for (const [div, name] of units) if (n >= div) return (n / div).toFixed(1) + ' ' + name;
+      return n.toExponential(1);
+    }
+    // seconds for offline slow-hash attack scenario (zxcvbn crackTimesSeconds)
+    function crackTimeStr(t) {
+      if (t < 1) return 'instantly';
+      const s = Math.round(t), m = Math.round(t / 60), h = Math.round(t / 3600), d = Math.round(t / 86400);
+      const y = Math.round(t / 31557600), c = Math.round(t / 3155760000);
+      if (s < 60) return s + ' seconds'; if (m < 60) return m + ' minutes'; if (h < 24) return h + ' hours';
+      if (d < 365) return d + ' days'; if (y < 1000) return y + ' years';
+      if (c < 1e12) return c.toLocaleString() + ' centuries';
+      return t.toExponential(1) + ' seconds (effectively never)';
+    }
+
+    function analyze() {
+      const pw = $('pwInput').value;
+      if (!pw) { reset(); return; }
+      const r = zxcvbn(pw);
+      const lvl = LEVELS[r.score];
+      $('scoreLabel').textContent = lvl.label;
+      $('scoreLabel').style.color = lvl.color;
+      $('scoreBar').style.width = ((r.score + 1) / 5) * 100 + '%';
+      $('scoreBar').style.background = lvl.bg;
+      const bits = Math.log2(r.guesses);
+      $('entropyLabel').textContent = `entropy: ~${bits.toFixed(0)} bits · guesses: ${humanGuesses(r.guesses)}`;
+      const secs = r.crackTimesSeconds.offlineSlowHashing1e4PerSecond;
+      $('crackLabel').textContent = `// offline attack @ 10k guesses/sec: ${crackTimeStr(secs)}`;
+
+      const fb = $('feedback');
+      fb.classList.remove('hidden');
+      fb.querySelectorAll('div').forEach(e => e.remove());
+      const warnings = [...(r.feedback.warning ? [r.feedback.warning] : []), ...r.feedback.suggestions];
+      if (!warnings.length) {
+        fb.innerHTML = '<div class="rounded-md px-4 py-3 text-[14px]" style="background: rgba(94,234,212,.08); border: 1px solid var(--cyan); color: var(--text);">✓ no weak patterns detected — nice</div>';
+      } else {
+        for (const w of warnings) {
+          const el = document.createElement('div');
+          el.className = 'rounded-md px-4 py-3 text-[14px]';
+          el.style.cssText = 'background: rgba(232,121,249,.07); border: 1px solid #e879f9; color: var(--text);';
+          el.textContent = '⚠ ' + w;
+          fb.appendChild(el);
+        }
+      }
+    }
+
+    function reset() {
+      $('scoreLabel').textContent = '— awaiting input —';
+      $('scoreLabel').style.color = 'var(--dim)';
+      $('scoreBar').style.width = '0%';
+      $('entropyLabel').textContent = 'entropy: —';
+      $('crackLabel').textContent = '';
+      $('feedback').classList.add('hidden');
+    }
+
+    let debT;
+    $('pwInput').addEventListener('input', () => { clearTimeout(debT); debT = setTimeout(analyze, 150); });
+    $('showToggle').addEventListener('change', (e) => $('pwInput').type = e.target.checked ? 'text' : 'password');
+    $('clearBtn').addEventListener('click', () => { $('pwInput').value = ''; reset(); $('pwInput').focus(); });
+  </script>
 </Base>

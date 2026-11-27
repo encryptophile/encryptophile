@@ -12,7 +12,11 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@noble/hashes": "^2.4.0",
     "@tailwindcss/vite": "^4.3.5",
+    "@zxcvbn-ts/core": "^4.3.0",
+    "@zxcvbn-ts/language-common": "^4.2.0",
+    "@zxcvbn-ts/language-en": "^4.1.2",
     "astro": "^7.4.13",
     "tailwindcss": "^4.3.5"
   }

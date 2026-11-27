@@ -1,10 +1,149 @@
 ---
 import Base from '../../layouts/Base.astro';
 ---
-<Base title="Coming soon — encryptophile">
-  <section class="max-w-[780px] mx-auto text-center py-24">
-    <span class="chip">// status: in_development</span>
-    <h1 class="text-4xl font-extrabold mt-6">Under construction</h1>
-    <p class="mt-4 text-lg" style="color: var(--dim);">This tool is being forged. Check back soon.</p>
+<Base title="Hash Verifier — encryptophile" description="Verify file and text hashes against SHA-2, SHA-3, and BLAKE2s checksums — entirely in your browser.">
+  <section class="max-w-[860px] mx-auto py-14">
+    <span class="chip">// TOOL-01 · verify()</span>
+    <h1 class="text-4xl font-extrabold mt-4">Hash Verifier</h1>
+    <p class="mt-3 text-lg" style="color: var(--dim);">Drop a file or paste text. Everything hashes in your browser — the file never leaves your machine.</p>
+
+    <div class="card p-7 mt-8">
+      <!-- drop zone -->
+      <div id="dropZone" class="rounded-lg border-2 border-dashed py-10 text-center transition-colors mb-6"
+           style="border-color: var(--edge);">
+        <p class="text-[16px] font-semibold" id="dzLabel">Drag & drop a file here</p>
+        <p class="text-[13px] mt-1" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">— or —</p>
+        <button id="pickBtn" class="btn-ghost mt-3 !py-2 !px-5 !text-[13.5px]">choose a file</button>
+        <input id="fileInput" type="file" class="hidden" />
+        <p id="dzFile" class="mt-3 text-[13px]" style="color: var(--cyan); font-family: ui-monospace, Menlo, monospace;"></p>
+      </div>
+
+      <!-- expected hash -->
+      <div class="mb-6">
+        <label class="block text-[13px] mb-2" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">// expected hash (paste to auto-compare)</label>
+        <input id="expected" type="text" placeholder="e.g. 2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
+               class="w-full rounded-md px-4 py-3 text-[14px] outline-none focus:border-[color:var(--purple)] transition-colors"
+               style="border: 1px solid var(--edge); background: rgba(1,1,4,.7); color: var(--text); font-family: ui-monospace, Menlo, monospace;" />
+        <div id="matchBanner" class="hidden mt-3 px-4 py-3 rounded-md text-[15px] font-bold"></div>
+      </div>
+
+      <!-- results -->
+      <div id="results" class="hidden grid gap-2">
+        <div class="flex justify-between text-[12px] px-1 mb-1" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">
+          <span>algorithm</span><span>digest · copy()</span>
+        </div>
+      </div>
+
+      <div id="empty" class="text-center py-6 text-[14px]" style="color: var(--dim);">
+        no input yet — the checksum table appears when you drop a file or submit text
+      </div>
+
+      <!-- md5 note -->
+      <p class="mt-6 text-[12.5px]" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">
+        ⚠ md5 is shown for compatibility only — collision-broken since 2004, never use it to verify authenticity
+      </p>
+    </div>
   </section>
+
+  <script>
+    import { sha256, sha384, sha512 } from '@noble/hashes/sha2.js';
+    import { sha1 } from '@noble/hashes/legacy.js';
+    import { sha3_256, sha3_384, sha3_512 } from '@noble/hashes/sha3.js';
+    import { blake2s } from '@noble/hashes/blake2.js';
+    import { md5 } from '@noble/hashes/legacy.js';
+
+    const $ = (id) => document.getElementById(id);
+    const ALGOS = [
+      ['SHA-256', sha256, false], ['SHA-384', sha384, false], ['SHA-512', sha512, false],
+      ['SHA3-256', sha3_256, false], ['SHA3-384', sha3_384, false], ['SHA3-512', sha3_512, false],
+      ['BLAKE2s-256', blake2s, false], ['SHA-1', sha1, false], ['MD5', md5, true],
+    ];
+
+    const hex = (u8) => Array.from(u8).map(b => b.toString(16).padStart(2, '0')).join('');
+
+    async function hashInput(source) {
+      const results = $('results');
+      results.classList.add('hidden');
+      $('empty').classList.remove('hidden');
+
+      // clear old rows
+      results.querySelectorAll('.row').forEach(r => r.remove());
+
+      const expected = $('expected').value.trim().toLowerCase();
+
+      for (const [name, fn, legacy] of ALGOS) {
+        const digest = hex(fn(await source()));
+        const row = document.createElement('div');
+        row.className = 'row rounded-md border px-4 py-3 flex items-center justify-between gap-4';
+        row.style.borderColor = legacy ? 'var(--line)' : 'var(--edge)';
+        row.style.background = legacy ? 'rgba(232,121,249,.04)' : 'rgba(1,1,4,.6)';
+        const label = `${name}${legacy ? ' ⚠ legacy' : ''}`;
+        const truncated = digest.length > 44 ? digest.slice(0, 44) + '…' : digest;
+        const match = expected && expected.replace(/\s+/g, '') === digest ? `<span style="color: var(--cyan); font-weight:700;">✓ MATCH</span>` : '';
+        row.innerHTML = `
+          <span class="text-[13.5px] shrink-0" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">${label}</span>
+          <code class="text-[12.5px] truncate" style="color: var(--cyan); font-family: ui-monospace, Menlo, monospace;">${truncated}</code>
+          ${match}
+          <button class="cp shrink-0 px-2 py-0.5 text-[11px] rounded border" style="border-color: var(--edge); color: var(--dim); font-family: ui-monospace, Menlo, monospace;">copy</button>`;
+        row.querySelector('.cp').addEventListener('click', async () => {
+          await navigator.clipboard.writeText(digest);
+          row.querySelector('.cp').textContent = '✓';
+          setTimeout(() => row.querySelector('.cp').textContent = 'copy', 1200);
+        });
+        results.appendChild(row);
+
+        if (expected && expected.replace(/\s+/g, '') === digest) showMatch(true, name, digest);
+      }
+      if (expected && !results.querySelector('[data-match="1"]') && !expectedMatched) showMatch(false);
+      results.classList.remove('hidden');
+      $('empty').classList.add('hidden');
+    }
+
+    let expectedMatched = false;
+    function showMatch(ok, name, digest) {
+      const b = $('matchBanner');
+      expectedMatched = ok;
+      b.classList.remove('hidden');
+      if (ok) {
+        b.dataset.match = '1';
+        b.style.background = 'rgba(94,234,212,.10)';
+        b.style.border = '1px solid var(--cyan)';
+        b.innerHTML = `✓ VERIFIED — ${name} matches the expected hash`;
+      } else {
+        delete b.dataset.match;
+        b.style.background = 'rgba(232,121,249,.08)';
+        b.style.border = '1px solid #e879f9';
+        b.textContent = '✗ NO MATCH — the expected hash does not correspond to any computed digest. Do not trust this file.';
+      }
+    }
+
+    // file flow
+    let currentFile = null;
+    function handleFile(file) {
+      currentFile = file;
+      $('dzFile').textContent = `${file.name} · ${(file.size / 1024).toFixed(1)} KiB`;
+      hashInput(async () => {
+        const buf = await file.arrayBuffer();
+        return new Uint8Array(buf);
+      });
+    }
+    $('pickBtn').addEventListener('click', () => $('fileInput').click());
+    $('fileInput').addEventListener('change', (e) => e.target.files[0] && handleFile(e.target.files[0]));
+    $('dropZone').addEventListener('dragover', (e) => { e.preventDefault(); $('dropZone').style.borderColor = 'var(--purple)'; });
+    $('dropZone').addEventListener('dragleave', () => { $('dropZone').style.borderColor = 'var(--edge)'; });
+    $('dropZone').addEventListener('drop', (e) => {
+      e.preventDefault();
+      $('dropZone').style.borderColor = 'var(--edge)';
+      e.dataTransfer.files[0] && handleFile(e.dataTransfer.files[0]);
+    });
+
+    // expected-hash recompute on edit
+    let debounceT;
+    $('expected').addEventListener('input', () => {
+      clearTimeout(debounceT);
+      debounceT = setTimeout(() => {
+        if (currentFile) handleFile(currentFile);
+      }, 400);
+    });
+  </script>
 </Base>
