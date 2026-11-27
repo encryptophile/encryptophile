@@ -1,9 +1,63 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="encryptophile — encryption, explained">
-  <main class="mx-auto max-w-3xl px-6 py-24">
-    <h1 class="text-4xl font-bold">encryptophile</h1>
-    <p style="color: var(--muted);" class="mt-4 text-lg">Encryption, explained. Tools that never phone home.</p>
-  </main>
+<Base title="encryptophile — encryption, explained.">
+  <section class="relative text-center max-w-[780px] mx-auto pt-16 pb-13">
+    <div class="absolute -top-7 left-1/2 -translate-x-1/2 w-[220px] h-px"
+         style="background: linear-gradient(90deg, transparent, var(--purple), transparent);"></div>
+    <span class="chip mb-5"><span class="w-[7px] h-[7px] rounded-full"
+          style="background: var(--cyan); box-shadow: 0 0 10px var(--cyan); display:inline-block;"></span>
+      everything runs in your browser — 0 network calls</span>
+    <h1 class="text-[clamp(36px,5.4vw,58px)] font-extrabold leading-[1.08] tracking-tight">
+      Encryption, <em class="not-italic" style="color: var(--purple-light); text-shadow: 0 0 30px rgba(109,40,217,.45);">explained.</em><br/>
+      Privacy, practiced.
+    </h1>
+    <p class="text-lg mt-5 mx-auto max-w-[540px]" style="color: var(--dim);">
+      Plain-language cryptography education paired with tools that never touch a server.
+      Learn it, then use it — right here.
+    </p>
+    <div class="flex gap-4 justify-center mt-10">
+      <a class="btn-primary" href="/tools/">Explore the tools</a>
+      <a class="btn-ghost" href="/learn/">Read the guides</a>
+    </div>
+    <div class="flex gap-7 justify-center mt-8 flex-wrap text-[13.5px]"
+         style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">
+      <span><b style="color: var(--cyan);">0</b> cookies</span>
+      <span><b style="color: var(--cyan);">0</b> accounts</span>
+      <span><b style="color: var(--cyan);">100%</b> open source</span>
+      <span><b style="color: var(--cyan);">∞</b> trust, verify</span>
+    </div>
+  </section>
+
+  <div class="flex justify-between items-baseline mb-5">
+    <h2 class="text-[22px] font-extrabold">Built<span style="color: var(--purple);">-in tools</span></h2>
+    <span class="text-[13px]" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">// free_forever = true</span>
+  </div>
+
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5 mb-21">
+    <div class="card p-7">
+      <span class="tool-id">TOOL-01</span>
+      <div class="w-11 h-11 rounded-lg flex items-center justify-center text-xl mb-4"
+           style="background: rgba(109,40,217,.12); border: 1px solid var(--edge);">#</div>
+      <h3 class="text-[16.5px] font-bold mb-2">Hash Verifier <code style="color: var(--cyan); font-size: 13px; font-family: ui-monospace, Menlo, monospace;">verify()</code></h3>
+      <p class="text-[14.5px]" style="color: var(--dim);">Confirm file integrity against SHA-2, SHA-3, and BLAKE2s checksums with drag-and-drop simplicity.</p>
+      <a class="inline-block mt-4 text-[14px] font-semibold no-underline" style="color: var(--purple-light);" href="/tools/hash-verifier/">Verify a file →</a>
+    </div>
+    <div class="card p-7">
+      <span class="tool-id">TOOL-02</span>
+      <div class="w-11 h-11 rounded-lg flex items-center justify-center text-xl mb-4"
+           style="background: rgba(109,40,217,.12); border: 1px solid var(--edge);">⌘</div>
+      <h3 class="text-[16.5px] font-bold mb-2">Password Generator <code style="color: var(--cyan); font-size: 13px; font-family: ui-monospace, Menlo, monospace;">generate()</code></h3>
+      <p class="text-[14.5px]" style="color: var(--dim);">Cryptographically random passwords and EFF diceware passphrases, generated locally.</p>
+      <a class="inline-block mt-4 text-[14px] font-semibold no-underline" style="color: var(--purple-light);" href="/tools/password-generator/">Generate →</a>
+    </div>
+    <div class="card p-7">
+      <span class="tool-id">TOOL-03</span>
+      <div class="w-11 h-11 rounded-lg flex items-center justify-center text-xl mb-4"
+           style="background: rgba(109,40,217,.12); border: 1px solid var(--edge);">◈</div>
+      <h3 class="text-[16.5px] font-bold mb-2">Strength Analyzer <code style="color: var(--cyan); font-size: 13px; font-family: ui-monospace, Menlo, monospace;">analyze()</code></h3>
+      <p class="text-[14.5px]" style="color: var(--dim);">Pattern-aware entropy scoring that knows “P@ssw0rd123” is weak, whatever the length says.</p>
+      <a class="inline-block mt-4 text-[14px] font-semibold no-underline" style="color: var(--purple-light);" href="/tools/strength-analyzer/">Analyze →</a>
+    </div>
+  </section>
 </Base>

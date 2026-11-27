@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Direction E — Violet Grid</title>
+<style>
+:root{--bg:#030206;--panel:rgba(1,1,4,.66);--panel2:rgba(2,1,7,.58);--line:#171030;--edge:#2b2150;--text:#e9e3f8;--dim:#8a7fb0;--violet:#6d28d9;--violet-hot:#9d7bf5;--cyan:#5eead4;--glow:rgba(109,40,217,.30)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:Inter,-apple-system,'Segoe UI',sans-serif;line-height:1.6;min-height:100vh;
+background-image:
+ linear-gradient(rgba(124,92,255,.045) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(124,92,255,.045) 1px,transparent 1px);
+background-size:48px 48px}
+.wrap{max-width:1080px;margin:0 auto;padding:28px}
+header{display:flex;align-items:center;justify-content:space-between;padding:24px 0}
+.brand{display:flex;align-items:center;gap:15px}
+.wordmark{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.wordmark span{color:var(--violet-hot)}
+nav{display:flex;gap:8px;font-size:13.5px;color:var(--dim)}
+nav a{color:inherit;text-decoration:none;padding:8px 16px;border:1px solid transparent;transition:all .15s}
+nav a:hover{color:var(--violet-hot);border-color:var(--edge);background:rgba(124,92,255,.07)}
+.pill{font-size:12px;font-weight:600;font-family:ui-monospace,Menlo,monospace;color:var(--violet-hot);
+border:1px solid var(--edge);background:var(--panel);padding:5px 14px;display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;border-radius:4px}
+.dot{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 10px var(--cyan)}
+.hero{text-align:center;max-width:780px;margin:0 auto;padding:64px 0 52px;position:relative}
+.hbeam{position:absolute;top:-28px;left:50%;transform:translateX(-50%);width:220px;height:1px;
+background:linear-gradient(90deg,transparent,var(--violet),transparent)}
+h1{font-size:clamp(36px,5.4vw,58px);font-weight:800;line-height:1.08;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--violet-hot);text-shadow:0 0 30px rgba(124,92,255,.45)}
+.sub{color:var(--dim);font-size:18px;margin-top:22px;max-width:540px;margin-left:auto;margin-right:auto}
+.cta{display:flex;gap:16px;margin-top:40px;justify-content:center}
+.btn{padding:14px 30px;font-size:15px;font-weight:700;text-decoration:none;color:#fff;
+background:var(--violet);border-radius:6px;box-shadow:0 0 24px var(--glow), inset 0 1px 0 rgba(255,255,255,.25);
+transition:transform .15s, box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 36px var(--glow), inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--edge);box-shadow:none}
+.btn.ghost:hover{border-color:var(--violet);background:rgba(124,92,255,.08);transform:translateY(-2px)}
+.trust{display:flex;gap:28px;justify-content:center;margin-top:34px;color:var(--dim);font-size:13.5px;flex-wrap:wrap;font-family:ui-monospace,Menlo,monospace}
+.trust b{color:var(--cyan);font-weight:700}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:20px 0 84px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:8px;padding:28px;position:relative;overflow:hidden;
+backdrop-filter:blur(10px);
+transition:border-color .2s, box-shadow .2s, transform .2s}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+background:linear-gradient(90deg,var(--violet),var(--cyan));opacity:.7}
+.card:hover{border-color:var(--violet);box-shadow:0 0 32px rgba(124,92,255,.16);transform:translateY(-3px)}
+.card::after{content:attr(data-id);position:absolute;bottom:10px;right:14px;font-family:ui-monospace,Menlo,monospace;font-size:10px;color:var(--line);letter-spacing:.15em}
+.icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:20px;
+background:rgba(124,92,255,.12);border:1px solid var(--edge)}
+.card h3{font-size:16.5px;margin-bottom:9px;font-weight:700}
+.card h3 code{color:var(--cyan);font-size:13px;font-weight:600;font-family:ui-monospace,Menlo,monospace;margin-left:6px}
+.card p{color:var(--dim);font-size:14.5px}
+.link{color:var(--violet-hot);font-size:14px;font-weight:600;text-decoration:none;display:inline-block;margin-top:16px}
+.link:hover{color:var(--cyan)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 20px}
+.section-head h2{font-size:22px;font-weight:800}
+.section-head h2 span{color:var(--violet)}
+.section-head .stat{color:var(--dim);font-size:13px;font-family:ui-monospace,Menlo,monospace}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-size:13px;display:flex;justify-content:space-between}
+.scanline{position:fixed;left:0;right:0;height:120px;z-index:1;pointer-events:none;
+background:linear-gradient(180deg,transparent,rgba(124,92,255,.035),transparent);animation:scan 11s linear infinite}
+@keyframes scan{0%{top:-15%}100%{top:110%}}
+</style>
+</head>
+<body>
+<div class="scanline"></div>
+<style>body{background-image:linear-gradient(rgba(109,40,217,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(109,40,217,.03) 1px,transparent 1px)!important}</style>
+<div class="wrap">
+<header>
+<div class="brand">
+<div class="mark"><svg width="46" height="46" viewBox="0 0 238.125 238.125">
+<g transform="translate(0,-58.874986)">
+<path fill="#6d28d9" d="M116.036720392 284.161720388C157.15467267 256.819804514 211.920636586 233.752322278 225.963368657 199.199498967C244.395282245 153.846863888 191.66818314 116.168452993 155.98811887 129.483760484C133.64719084 137.821084201 117.001079281 154.74517187 117.075998329 167.936033506C115.261760821 145.219459059 96.5808964593 124.704303652 65.6653880016 126.161720388C10.662931188 128.754628254 -3.39986132888 177.972714333 15.0367203924 211.475766351C45.1010555538 265.943796756 102.176676537 225.16386366 116.036720392 284.161720388Z"/>
+<path fill="none" stroke="#6d28d9" stroke-width="28.47857857" stroke-linecap="round" d="m 66.650818,134.55719 c 0,-65.788484 104.823342,-65.817521 104.823342,0 v -1.19571"/>
+<g transform="matrix(0.89781952,0,0,0.89781952,58.367073,6.5164171)"><circle fill="#070510" cx="107.42085" cy="201.29396" r="14.049144"/><path fill="#070510" d="M90.0350021684 242.160002164L125.964045193 242.160002164L108.566827561 202.160002164Z"/></g>
+</g></svg></div>
+<div class="wordmark">encrypt<span>ophile</span></div>
+</div>
+<nav><a href="#">Learn</a><a href="#">Tools</a><a href="#">Favorites</a><a href="#">About</a></nav>
+</header>
+<section class="hero">
+<div class="hbeam"></div>
+<span class="pill"><span class="dot"></span>everything runs in your browser — 0 network calls</span>
+<h1>Encryption, <em>explained.</em><br/>Privacy, practiced.</h1>
+<p class="sub">Plain-language cryptography education paired with tools that never touch a server. Learn it, then use it — right here.</p>
+<div class="cta"><a class="btn" href="#">Explore the tools</a><a class="btn ghost" href="#">Read the guides</a></div>
+<div class="trust"><span><b>0</b> cookies</span><span><b>0</b> accounts</span><span><b>100%</b> open source</span><span><b>∞</b> trust, verify</span></div>
+</section>
+<div class="section-head"><h2>Built<span>-in tools</span></h2><span class="stat">// free_forever = true</span></div>
+<section class="tools">
+<div class="card" data-id="TOOL-01"><div class="icon">#</div><h3>Hash Verifier<code>verify()</code></h3><p>Confirm file integrity against SHA-2, SHA-3, and BLAKE2s checksums with drag-and-drop simplicity.</p><a class="link" href="#">Verify a file →</a></div>
+<div class="card" data-id="TOOL-02"><div class="icon">⌘</div><h3>Password Generator<code>generate()</code></h3><p>Cryptographically random passwords and EFF diceware passphrases, generated locally.</p><a class="link" href="#">Generate →</a></div>
+<div class="card" data-id="TOOL-03"><div class="icon">◈</div><h3>Strength Analyzer<code>analyze()</code></h3><p>Pattern-aware entropy scoring that knows "P@ssw0rd123" is weak, whatever the length says.</p><a class="link" href="#">Analyze →</a></div>
+</section>
+<footer><span>© encryptophile — independent privacy education</span><span>open source · no ads · no analytics</span></footer>
+</div></body></html>

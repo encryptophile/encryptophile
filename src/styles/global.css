@@ -1,9 +1,139 @@
 @import "tailwindcss";
 
+/* ── encryptophile design tokens · Direction E "Violet Grid" ───────────── */
 :root {
-  --bg: #0b0e14;
-  --surface: #11151d;
-  --text: #e8eaf0;
-  --muted: #9aa3b2;
-  --accent: #00e5c3;
+  /* ground */
+  --bg: #030206;
+  --grid: rgba(109, 40, 217, 0.03);
+  /* glass panels */
+  --panel: rgba(1, 1, 4, 0.66);
+  --panel2: rgba(2, 1, 7, 0.58);
+  /* purples */
+  --purple: #6d28d9;
+  --purple-light: #9d7bf5;
+  --purple-glow: rgba(109, 40, 217, 0.30);
+  /* highlight */
+  --cyan: #5eead4;
+  /* neutrals */
+  --text: #e9e3f8;
+  --dim: #8a7fb0;
+  --line: #171030;
+  --edge: #2b2150;
 }
+
+/* page background: void black + faint purple grid */
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: var(--text);
+  font-family: Inter, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ── component primitives ─────────────────────────────────────────────── */
+
+/* glass card with gradient top bar */
+.card {
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--purple), var(--cyan));
+  opacity: 0.7;
+}
+.card:hover {
+  border-color: var(--purple);
+  box-shadow: 0 0 32px rgba(109, 40, 217, 0.16);
+  transform: translateY(-3px);
+}
+
+/* primary + ghost buttons */
+.btn-primary {
+  display: inline-block;
+  padding: 14px 30px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  background: var(--purple);
+  border-radius: 6px;
+  box-shadow: 0 0 24px var(--purple-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 36px var(--purple-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.btn-ghost {
+  display: inline-block;
+  padding: 14px 30px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+.btn-ghost:hover {
+  border-color: var(--purple);
+  background: rgba(109, 40, 217, 0.08);
+  transform: translateY(-2px);
+}
+
+/* meta chip (monospace) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--purple-light);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: ui-monospace, "JetBrains Mono", Menlo, monospace;
+}
+
+/* slow scanline sweep */
+.scanline {
+  position: fixed;
+  left: 0; right: 0;
+  height: 120px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(109, 40, 217, 0.05), transparent);
+  animation: scan 11s linear infinite;
+}
+@keyframes scan {
+  0% { top: -15%; }
+  100% { top: 110%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scanline { display: none; }
+}
+
+/* tool corner id */
+.tool-id {
+  position: absolute;
+  bottom: 10px;
+  right: 14px;
+  font-family: ui-monospace, "JetBrains Mono", Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--line);
+}
+.tool-id::selection { color: var(--purple-light); }
