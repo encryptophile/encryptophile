@@ -27,6 +27,25 @@ That sounds useless until you see the jobs it's built for:
 - **Password storage.** A server shouldn't store your password at all — it stores the hash. When you log in, it hashes what you typed and compares fingerprints. A database thief gets hashes, not passwords. (Real systems add salting and stretching — see [what makes a password strong](/learn/03-what-makes-a-password-strong/) — but the principle is the fingerprint.)
 - **Deduplication and verification.** Git commits, blockchain blocks, BitTorrent pieces — all identified by content hashes because a fingerprint is deterministic: same input, same output, every time.
 
+<div class="figure">
+<div class="fig-tag">Fig. 1 — the two operations, side by side</div>
+
+| | Encryption | Hashing |
+|---|---|---|
+| **Direction** | Two-way (reversible) | One-way (irreversible) |
+| **Needs a key?** | Yes — without it, nothing comes back | No key. Nothing comes back, ever |
+| **Output size** | Grows with input | Fixed (SHA-256 → always 64 hex chars) |
+| **Same input, same output?** | Depends on key + mode | Always, deterministically |
+| **Built for** | Confidentiality | Integrity & fingerprints |
+| **Lose the key/material** | Data unrecoverable | Original never existed in the output |
+
+</div>
+
+<div class="callout tip">
+<p class="co-title">Test yourself</p>
+SHA-256 of "foo" is <code>2c26b46b68ffc68ff99b453c1d304134...</code> — 64 hex characters. SHA-256 of the complete works of Shakespeare: also 64 hex characters. Hash "foo" twice — what do you get? (Answer: the same fingerprint both times. That determinism is what makes hashes fingerprints and not randomness.)
+</div>
+
 ## Why the confusion causes real damage
 
 Because hashes aren't reversible, they're often treated as "safe by default." They're not. A hash of a *weak password* falls to guessing: hash the top million passwords ahead of time, compare fingerprints, done. And a bare hash of a large file without a *trusted channel* for the published digest proves nothing — an attacker who can swap the file can swap the published hash too.
@@ -35,4 +54,7 @@ Meanwhile, encryption is sometimes marketed as if it were hashing: "our data is 
 
 ## The one-line version
 
-**Encryption** hides content; only a key-holder can recover it. **Hashing** fingerprints content; nobody recovers it, ever. If a system claims to do both with one operation, ask which one it actually does — and make the answer matter.
+<div class="callout summary">
+<p class="co-title">TL;DR</p>
+<strong>Encryption</strong> hides content; only a key-holder can recover it. <strong>Hashing</strong> fingerprints content; nobody recovers it, ever. If a system claims to do both with one operation, ask which one it actually does — and make the answer matter.
+</div>

@@ -13,10 +13,19 @@ The core move is one question, asked honestly: **who are you hiding from, and wh
 
 A usable personal threat model is short. Answer these concretely, not aspirationally:
 
-1. **What do I protect?** (credentials, medical data, financials, embarrassing-but-legal personal material, sources' identities, your location history)
-2. **Who might come after it?** (random opportunists, data brokers, the platform itself, stalkers, employers, cybercriminals, border/immigration, legal adversaries, state actors)
-3. **How likely is that adversary, really?** (Probability is where honesty lives. Most people's realistic list is short.)
-4. **What does losing cost me?** (money, reputation, custody, employment, physical safety, freedom)
+<div class="figure">
+<div class="fig-tag">Fig. 1 — the threat-model worksheet</div>
+
+| Question | What it pins down | Example answer (a normal person) |
+|---|---|---|
+| **What do I protect?** | Assets worth defending | Passwords/email, financials, photos, medical records |
+| **Who might come after it?** | Adversaries — concrete ones | Opportunist bots; data brokers; a stalker ex |
+| **How likely, really?** | Probability weight | Bots: near-certain. Brokers: passive/ongoing. Stalker: hopefully never |
+| **What does losing cost me?** | Impact ceiling | Money lost, credit damaged, safety risk if stalker |
+
+<div class="eb-caption">If you can't fill a row, you're not ready to buy tools for it yet. Guesses become spending.</div>
+
+</div>
 
 Your answers rank the defenses. Skipping this step is why people burn weeks optimizing zero-knowledge cloud setups while their password is `Summer2024!` on every site — defending against hypothetical nation-states at the front door while the back door hangs open.
 
@@ -24,17 +33,22 @@ Your answers rank the defenses. Skipping this step is why people burn weeks opti
 
 Some common tiers, roughly ascending:
 
-**The opportunist / botnet.** Un-targeted, scans everyone, wants easy wins. Defense: unique passwords, MFA, updates, an ad blocker. This is 95% of realistic risk for most people, and it's *cheap to mitigate*.
+<div class="figure">
+<div class="fig-tag">Fig. 2 — adversary tiers, effort matched to defense</div>
 
-**The data broker ecosystem.** Not attacking you; buying and aggregating you. Defense: minimizing what you hand over (email aliases, privacy-respecting defaults, opting out where laws allow). This is a habit war, not a crypto war.
+| Tier | Who they are | What defeats them | Your effort should be |
+|---|---|---|---|
+| **Opportunist** | Botnets, scanners, credential stuffers | Unique passwords, MFA, updates | Low — one-time setup |
+| **Data brokers** | Aggregators, ad-tech, people-search sites | Aliases, opt-outs, minimizing what you hand over | Medium — ongoing habit |
+| **Targeted individual** | Stalker, angry ex, low-effort investigator | Device security, metadata awareness, E2EE + key verification | High — ongoing discipline |
+| **Corporate / legal** | Employer MDM, litigious opponents | Account/device separation, encrypted storage, jurisdiction awareness | High — structural |
+| **State actor** | Well-resourced intelligence agencies | Compartmentalization, hardened comms, air-gaps — and even then, no guarantees | Extreme; hire expertise |
 
-**The targeted individual.** Stalker, abusive ex, disgruntled associate, low-effort investigator. Now metadata matters, device security matters, and patterns of life are the leak — location check-ins, contact-graph exposure, predictable routines. E2EE messaging helps content, less so [metadata](/learn/04-e2ee-explained/).
+</div>
 
-**Corporate / insider.** Employer with device management, litigious opponent with subpoenas. Defense: strict separation of accounts and devices, encrypted personal storage, and knowing what your jurisdiction's discovery rules can reach.
-
-**The state actor.** Full stop honesty: if a well-resourced intelligence agency owns you specifically, consumer tools don't save you — endpoint compromise, legal compulsion, and patience beat most cryptographic walls. Defense *is* possible (journalists and activists do it), but it means operational discipline: air-gapped devices, hardened comms, compartmentalization, physical security — not an app install.
-
-The tier matters because defenses don't compose downward gracefully: state-actor paranoia applied to daily browsing makes you *more* conspicuous (odd fingerprint, rare TLS stack) and costs usability for zero realistic gain.
+<div class="callout">
+<p class="co-title">Why tiers matter</p>
+Defenses don't compose downward gracefully: state-actor paranoia applied to daily browsing makes you <em>more</em> conspicuous (odd browser fingerprint, rare TLS stack, unusual traffic patterns) and costs usability for zero realistic gain. Matching defense to tier isn't laziness — it's allocation.</div>
 
 ## Where people over- and under-spend
 
@@ -54,4 +68,7 @@ The correction is mechanical: pull defenses *down* to your tier, push effort *up
 
 ## The one-line version
 
-Decide **who** you're keeping out, and match spend to that. Security without a threat model is costume; security with one is a checklist you can actually finish.
+<div class="callout summary">
+<p class="co-title">TL;DR</p>
+Decide <strong>who</strong> you're keeping out, and match spend to that. Security without a threat model is costume; security with one is a checklist you can actually finish.
+</div>

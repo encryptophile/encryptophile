@@ -30,11 +30,40 @@ The trade: asymmetric is math-heavy and slow. RSA and elliptic-curve operations 
 
 Every HTTPS connection you open today runs the hybrid pattern:
 
-1. Your browser fetches the server's public key (via its certificate).
-2. The parties use asymmetric math to agree on a fresh, random **session key** — typically with Diffie-Hellman, which has a bonus property: an eavesdropper watching the entire exchange still can't compute the agreed key.
-3. The actual traffic is then encrypted with fast symmetric crypto under that session key, thrown away after.
+<div class="flow">
+<span class="f-hi">browser</span>                                 <span class="f-hi">server</span>
+   │                                          │
+   ├── 1. "hello, here's my random material" ─▶│
+   │◀── 2. certificate + server random ────────┤
+   │                                          │
+   ├── 3. Diffie-Hellman: both sides derive────▶│
+   │      the SAME <span class="f-ac">session key</span>                  │
+   │      (eavesdropper sees everything,      │
+   │       computes nothing)                  │
+   │                                          │
+   ├── 4. all traffic ⟵⟶ AES-GCM / ChaCha20 under that key ──▶│
+   │      fast symmetric encryption,         │
+   │      thrown away when the session ends   │
+   ▼                                          ▼
+</div>
 
 Asymmetric solves *key delivery* in one handshake; symmetric does the heavy lifting afterward. Signal, SSH, WireGuard, TLS — all variations on this dance.
+
+<div class="figure">
+<div class="fig-tag">Fig. 1 — which key does what, when</div>
+
+| Phase | Crypto family | Algorithm (typical) | Speed | Lifespan of key |
+|---|---|---|---|---|
+| Handshake | Asymmetric | X25519 (Diffie-Hellman), ECDSA/RSA (signatures) | Slow (~ms) | Certificate: ~90 days |
+| Transmission | Symmetric | AES-256-GCM or ChaCha20-Poly1305 | Fast (GB/s) | Session key: one connection |
+| Record integrity | Hash-based | GHASH/Poly1305 MAC | Fast | Same session key |
+
+</div>
+
+<div class="callout tip">
+<p class="co-title">Why "Perfect Forward Secrecy" is free here</p>
+Because each session key is freshly generated through Diffie-Hellman and thrown away, a recording of today's traffic can never be decrypted later — even if the server's long-term private key is stolen tomorrow. The handshake math doesn't let anyone reconstruct old session keys, including the server itself. That's a property of the key-agreement design, not of promises or policies.
+</div>
 
 ## Signatures deserve their own spotlight
 
@@ -42,4 +71,7 @@ The same key pairs also give us **digital signatures**, which is how software up
 
 ## The one-line version
 
-**Symmetric** = one shared key, fast, but you need a secure way to deliver the key. **Asymmetric** = public/private pair, solves delivery and enables signatures, but slow. Real systems handshake with the second and transmit with the first.
+<div class="callout summary">
+<p class="co-title">TL;DR</p>
+<strong>Symmetric</strong> = one shared key, fast, but you need a secure way to deliver the key. <strong>Asymmetric</strong> = public/private pair, solves delivery and enables signatures, but slow. Real systems handshake with the second and transmit with the first.
+</div>
