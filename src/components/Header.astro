@@ -7,17 +7,16 @@ const links = [
   { href: '/about/', label: 'About' },
 ];
 ---
-<header class="flex items-center justify-between py-6">
+<header class="flex items-center justify-between py-6 border-b" style="border-color: var(--line);">
   <a href="/" class="flex items-center gap-4 no-underline">
-    <Logo size={46} />
-    <span class="text-[19px] font-bold tracking-tight" style="color: var(--text);">
+    <Logo size={44} />
+    <span class="text-[15px] font-semibold uppercase" style="letter-spacing: .26em; color: var(--text);">
       encrypt<span style="color: var(--purple-light);">ophile</span>
     </span>
   </a>
-  <nav class="flex gap-2 text-[13.5px]" style="color: var(--dim);">
+  <nav class="flex gap-8 text-[12px] uppercase" style="letter-spacing: .14em; color: var(--dim);">
     {links.map((l) => (
-      <a href={l.href} class="px-4 py-2 no-underline border border-transparent transition-all hover:border-[color:var(--edge)]"
-         style="color:inherit;" onmouseover={`this.style.color='var(--purple-light)'`} onmouseout={`this.style.color=''`}>{l.label}</a>
+      <a href={l.href} class="no-underline transition-colors hover:text-[color:var(--cyan)]" style="color: inherit;">{l.label}</a>
     ))}
   </nav>
 </header>

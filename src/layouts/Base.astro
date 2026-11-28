@@ -25,9 +25,13 @@ const {
     <meta name="robots" content="index,follow" />
   </head>
   <body class="min-h-screen">
-    <div class="scanline"></div>
-    <div class="mx-auto max-w-[1080px] px-7 relative z-[1]">
+    <div class="mx-auto max-w-[1120px] px-7 relative">
       <Header />
+      <div class="flex justify-between py-2.5 border-b text-[12px]"
+           style="border-color: var(--line); color: var(--dim); font-family: ui-monospace, Menlo, monospace;">
+        <span>// encryption, explained</span>
+        <span style="color: var(--cyan);">no cookies · no trackers · everything client-side</span>
+      </div>
       <slot />
       <Footer />
     </div>

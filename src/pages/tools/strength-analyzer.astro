@@ -9,7 +9,7 @@ import Base from '../../layouts/Base.astro';
 
     <div class="card p-7 mt-8">
       <input id="pwInput" type="password" placeholder="type or paste a password…" autocomplete="off"
-             class="w-full rounded-md px-4 py-3 text-[16px] outline-none focus:border-[color:var(--purple)] transition-colors"
+             class="w-full px-4 py-3 text-[16px] outline-none focus:border-[color:var(--purple)] transition-colors"
              style="border: 1px solid var(--edge); background: rgba(1,1,4,.7); color: var(--text); font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;" />
       <div class="flex justify-between mt-2 text-[13px]">
         <label style="color: var(--dim);"><input id="showToggle" type="checkbox" class="accent-[#6d28d9]" /> show plaintext</label>
@@ -22,8 +22,8 @@ import Base from '../../layouts/Base.astro';
           <span id="scoreLabel" class="text-[15px] font-bold" style="color: var(--dim);">— awaiting input —</span>
           <span id="entropyLabel" class="text-[13px]" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">entropy: —</span>
         </div>
-        <div class="h-3 rounded-full overflow-hidden" style="background: var(--line);">
-          <div id="scoreBar" class="h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
+        <div class="h-3 overflow-hidden" style="background: var(--line);">
+          <div id="scoreBar" class="h-full transition-all duration-300" style="width: 0%;"></div>
         </div>
         <p id="crackLabel" class="mt-2 text-[13px]" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;"></p>
       </div>
@@ -91,11 +91,11 @@ import Base from '../../layouts/Base.astro';
       fb.querySelectorAll('div').forEach(e => e.remove());
       const warnings = [...(r.feedback.warning ? [r.feedback.warning] : []), ...r.feedback.suggestions];
       if (!warnings.length) {
-        fb.innerHTML = '<div class="rounded-md px-4 py-3 text-[14px]" style="background: rgba(94,234,212,.08); border: 1px solid var(--cyan); color: var(--text);">✓ no weak patterns detected — nice</div>';
+        fb.innerHTML = '<div class="px-4 py-3 text-[14px]" style="background: rgba(94,234,212,.08); border: 1px solid var(--cyan); color: var(--text);">✓ no weak patterns detected — nice</div>';
       } else {
         for (const w of warnings) {
           const el = document.createElement('div');
-          el.className = 'rounded-md px-4 py-3 text-[14px]';
+          el.className = 'px-4 py-3 text-[14px]';
           el.style.cssText = 'background: rgba(232,121,249,.07); border: 1px solid #e879f9; color: var(--text);';
           el.textContent = '⚠ ' + w;
           fb.appendChild(el);

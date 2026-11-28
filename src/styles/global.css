@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ── encryptophile design tokens · Direction E "Violet Grid" ───────────── */
+/* ── encryptophile design tokens · "Violet Ledger" (E palette × C structure) ── */
 :root {
   /* ground */
   --bg: #030206;
@@ -32,13 +32,12 @@ body {
   font-family: Inter, -apple-system, "Segoe UI", sans-serif;
 }
 
-/* ── component primitives ─────────────────────────────────────────────── */
+/* ── component primitives — square corners throughout (Ledger rigor) ── */
 
-/* glass card with gradient top bar */
+/* glass panel card with gradient tick */
 .card {
   background: linear-gradient(180deg, var(--panel2), var(--panel));
   border: 1px solid var(--line);
-  border-radius: 8px;
   backdrop-filter: blur(10px);
   position: relative;
   overflow: hidden;
@@ -55,52 +54,51 @@ body {
 .card:hover {
   border-color: var(--purple);
   box-shadow: 0 0 32px rgba(109, 40, 217, 0.16);
-  transform: translateY(-3px);
 }
 
-/* primary + ghost buttons */
+/* buttons: uppercase, tracked, square */
 .btn-primary {
   display: inline-block;
-  padding: 14px 30px;
-  font-size: 15px;
+  padding: 13px 32px;
+  font-size: 12.5px;
   font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: #fff;
   text-decoration: none;
   background: var(--purple);
-  border-radius: 6px;
-  box-shadow: 0 0 24px var(--purple-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 24px var(--purple-glow);
   transition: transform 0.15s, box-shadow 0.15s;
 }
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 36px var(--purple-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 36px var(--purple-glow);
 }
 .btn-ghost {
   display: inline-block;
-  padding: 14px 30px;
-  font-size: 15px;
+  padding: 13px 32px;
+  font-size: 12.5px;
   font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--text);
   text-decoration: none;
   background: transparent;
   border: 1px solid var(--edge);
-  border-radius: 6px;
-  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+  transition: border-color 0.15s, background 0.15s;
 }
 .btn-ghost:hover {
-  border-color: var(--purple);
+  border-color: var(--purple-light);
   background: rgba(109, 40, 217, 0.08);
-  transform: translateY(-2px);
 }
 
-/* meta chip (monospace) */
+/* meta chip (monospace, square) */
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 5px 14px;
   border: 1px solid var(--edge);
-  border-radius: 4px;
   background: var(--panel);
   color: var(--purple-light);
   font-size: 12px;
@@ -108,23 +106,20 @@ body {
   font-family: ui-monospace, "JetBrains Mono", Menlo, monospace;
 }
 
-/* slow scanline sweep */
-.scanline {
-  position: fixed;
-  left: 0; right: 0;
-  height: 120px;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(180deg, transparent, rgba(109, 40, 217, 0.05), transparent);
-  animation: scan 11s linear infinite;
+/* uppercase mono section label (Ledger chrome) */
+.section-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dim);
+  font-family: ui-monospace, "JetBrains Mono", Menlo, monospace;
+  margin: 0 0 16px;
 }
-@keyframes scan {
-  0% { top: -15%; }
-  100% { top: 110%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .scanline { display: none; }
-}
+.section-label em { font-style: normal; color: var(--purple-light); }
+.section-label .hi { color: var(--cyan); }
 
 /* tool corner id */
 .tool-id {
@@ -136,7 +131,6 @@ body {
   letter-spacing: 0.15em;
   color: var(--line);
 }
-.tool-id::selection { color: var(--purple-light); }
 
 /* ── article / textbook elements ───────────────────────────────────────── */
 .article { counter-reset: section; }
@@ -156,7 +150,6 @@ body {
   border: 1px solid var(--edge);
   border-left: 3px solid var(--purple);
   background: rgba(109, 40, 217, 0.09);
-  border-radius: 8px;
   padding: 16px 22px;
   margin: 26px 0;
   font-size: 15px;
@@ -181,14 +174,13 @@ body {
 }
 .callout.summary .co-title { color: var(--cyan); }
 
-/* tables */
+/* tables — square, hairline, ruled */
 .article table {
   width: 100%;
   border-collapse: collapse;
   margin: 26px 0;
   font-size: 14.5px;
   border: 1px solid var(--edge);
-  border-radius: 8px;
   overflow: hidden;
 }
 .article th {
@@ -216,7 +208,6 @@ body {
 .flow {
   background: rgba(1, 1, 4, 0.7);
   border: 1px solid var(--edge);
-  border-radius: 8px;
   padding: 20px 24px;
   margin: 26px 0;
   font-family: ui-monospace, "JetBrains Mono", Menlo, monospace;
@@ -240,15 +231,14 @@ body {
   font-size: 13.5px;
 }
 .ebar-label { font-family: ui-monospace, Menlo, monospace; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ebar-track { height: 12px; background: var(--line); border-radius: 999px; overflow: hidden; }
-.ebar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--purple), var(--cyan)); transition: width 0.4s ease; }
+.ebar-track { height: 12px; background: var(--line); overflow: hidden; }
+.ebar-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--cyan)); transition: width 0.4s ease; }
 .ebar-val { font-family: ui-monospace, Menlo, monospace; color: var(--cyan); text-align: right; }
 .ebars .eb-caption { font-size: 12px; color: var(--dim); font-family: ui-monospace, Menlo, monospace; margin-top: 10px; }
 
-/* figure frame for tables/diagrams lifted out of prose */
+/* figure frame */
 .figure {
   border: 1px solid var(--line);
-  border-radius: 8px;
   padding: 4px;
   margin: 26px 0;
   overflow: hidden;

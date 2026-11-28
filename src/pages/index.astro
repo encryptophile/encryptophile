@@ -1,63 +1,85 @@
 ---
 import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
 ---
 <Base title="encryptophile — encryption, explained.">
-  <section class="relative text-center max-w-[780px] mx-auto pt-16 pb-13">
-    <div class="absolute -top-7 left-1/2 -translate-x-1/2 w-[220px] h-px"
-         style="background: linear-gradient(90deg, transparent, var(--purple), transparent);"></div>
-    <span class="chip mb-5"><span class="w-[7px] h-[7px] rounded-full"
-          style="background: var(--cyan); box-shadow: 0 0 10px var(--cyan); display:inline-block;"></span>
-      everything runs in your browser — 0 network calls</span>
-    <h1 class="text-[clamp(36px,5.4vw,58px)] font-extrabold leading-[1.08] tracking-tight">
-      Encryption, <em class="not-italic" style="color: var(--purple-light); text-shadow: 0 0 30px rgba(109,40,217,.45);">explained.</em><br/>
-      Privacy, practiced.
-    </h1>
-    <p class="text-lg mt-5 mx-auto max-w-[540px]" style="color: var(--dim);">
-      Plain-language cryptography education paired with tools that never touch a server.
-      Learn it, then use it — right here.
-    </p>
-    <div class="flex gap-4 justify-center mt-10">
-      <a class="btn-primary" href="/tools/">Explore the tools</a>
-      <a class="btn-ghost" href="/learn/">Read the guides</a>
+  <!-- Split hero: light giant type left, blueprint panel right -->
+  <section class="grid lg:grid-cols-[1.15fr_.85fr] gap-14 py-20 items-center">
+    <div>
+      <div class="text-[11px] uppercase mb-6" style="letter-spacing: .30em; color: var(--purple-light);">A quiet study of cryptography</div>
+      <h1 class="text-[clamp(38px,5vw,62px)] font-light leading-[1.06] tracking-tight">
+        Understand encryption.<br/>
+        <b class="font-semibold" style="color: var(--purple-light); text-shadow: 0 0 30px rgba(109,40,217,.45);">Trust nothing</b>
+        <i class="not-italic" style="color: var(--cyan);">implicit.</i>
+      </h1>
+      <p class="mt-6 text-[16.5px] max-w-[460px]" style="color: var(--dim);">
+        Plain-language cryptography education paired with tools that never touch a server.
+        Learn it, then use it — right here.
+      </p>
+      <div class="flex gap-3.5 mt-9">
+        <a class="btn-primary" href="/tools/">Enter the tools</a>
+        <a class="btn-ghost" href="/learn/">Read the guides</a>
+      </div>
+      <!-- trust ledger: hairline table -->
+      <div class="grid grid-cols-4 border mt-10" style="border-color: var(--line);">
+        {[['0','network calls'],['0','cookies'],['0','accounts'],['100%','open source']].map(([v, l]) => (
+          <div class="py-3.5 text-center [&:not(:last-child)]:border-r" style="border-color: var(--line);">
+            <b class="block text-[19px] font-bold" style="color: var(--cyan);">{v}</b>
+            <span class="text-[10.5px] uppercase" style="letter-spacing: .16em; color: var(--dim); font-family: ui-monospace, Menlo, monospace;">{l}</span>
+          </div>
+        ))}
+      </div>
     </div>
-    <div class="flex gap-7 justify-center mt-8 flex-wrap text-[13.5px]"
-         style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">
-      <span><b style="color: var(--cyan);">0</b> cookies</span>
-      <span><b style="color: var(--cyan);">0</b> accounts</span>
-      <span><b style="color: var(--cyan);">100%</b> open source</span>
-      <span><b style="color: var(--cyan);">∞</b> trust, verify</span>
+
+    <!-- blueprint panel -->
+    <div class="relative h-[400px] border overflow-hidden hidden lg:block"
+         style="border-color: var(--line); background: var(--panel); backdrop-filter: blur(10px);">
+      <div class="absolute inset-0" style="opacity: .55; background-image: linear-gradient(rgba(109,40,217,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(109,40,217,.10) 1px, transparent 1px); background-size: 44px 44px;"></div>
+      <div class="absolute left-0 right-0 h-px" style="top: 42%; background: linear-gradient(90deg, transparent, rgba(94,234,212,.55), transparent);"></div>
+      <span class="absolute top-3 left-3.5 text-[10px] uppercase" style="letter-spacing: .14em; color: var(--dim); font-family: ui-monospace, Menlo, monospace;">042° · no network</span>
+      <span class="absolute bottom-3 right-3.5 text-[10px] uppercase" style="letter-spacing: .14em; color: var(--dim); font-family: ui-monospace, Menlo, monospace;">sha-256 / blake2s / aes-256</span>
+      <span class="absolute bottom-3 left-3.5 text-[10px] uppercase" style="letter-spacing: .14em; color: var(--dim); font-family: ui-monospace, Menlo, monospace;">esc: local_machine</span>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style="filter: drop-shadow(0 0 26px rgba(109,40,217,.35));">
+        <Logo size={170} />
+      </div>
     </div>
   </section>
 
-  <div class="flex justify-between items-baseline mb-5">
-    <h2 class="text-[22px] font-extrabold">Built<span style="color: var(--purple);">-in tools</span></h2>
-    <span class="text-[13px]" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">// free_forever = true</span>
-  </div>
+  <!-- numbered tool strip -->
+  <div class="section-label"><span><em>//</em> built-in tools</span><span>free_forever = true</span></div>
+  <section class="grid md:grid-cols-3 border mb-20" style="border-color: var(--line); background: var(--panel); backdrop-filter: blur(10px);">
+    {[
+      ['01', 'VERIFY', 'Hash Verifier', 'verify()', 'Confirm file integrity against SHA-2, SHA-3, and BLAKE2s checksums with drag-and-drop simplicity.', '/tools/hash-verifier/', 'Verify a file'],
+      ['02', 'GENERATE', 'Password Generator', 'generate()', 'Cryptographically random passwords and EFF diceware passphrases, generated locally.', '/tools/password-generator/', 'Generate'],
+      ['03', 'ANALYZE', 'Strength Analyzer', 'analyze()', 'Pattern-aware entropy scoring that knows "P@ssw0rd123" is weak, whatever the length says.', '/tools/strength-analyzer/', 'Analyze'],
+    ].map(([num, verb, name, fn, desc, href, cta]) => (
+      <div class="relative p-8 [&:not(:last-child)]:border-r [&:not(:last-child)]:max-md:border-b" style="border-color: var(--line);">
+        <div class="absolute top-0 left-0 h-0.5 w-11" style="background: linear-gradient(90deg, var(--purple), var(--cyan));"></div>
+        <div class="text-[11px] mb-3.5" style="letter-spacing: .22em; color: var(--dim); font-family: ui-monospace, Menlo, monospace;">
+          <b style="color: var(--cyan);">{num}</b> / {verb}
+        </div>
+        <h3 class="text-[16.5px] font-semibold">{name}<code class="ml-2 text-[12.5px] font-medium" style="color: var(--cyan); font-family: ui-monospace, Menlo, monospace;">{fn}</code></h3>
+        <p class="mt-2 text-[13.5px]" style="color: var(--dim);">{desc}</p>
+        <a href={href} class="inline-block mt-3.5 text-[12px] uppercase no-underline transition-colors hover:text-[color:var(--cyan)]" style="letter-spacing: .12em; color: var(--purple-light);">{cta} →</a>
+      </div>
+    ))}
+  </section>
 
-  <section class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5 mb-21">
-    <div class="card p-7">
-      <span class="tool-id">TOOL-01</span>
-      <div class="w-11 h-11 rounded-lg flex items-center justify-center text-xl mb-4"
-           style="background: rgba(109,40,217,.12); border: 1px solid var(--edge);">#</div>
-      <h3 class="text-[16.5px] font-bold mb-2">Hash Verifier <code style="color: var(--cyan); font-size: 13px; font-family: ui-monospace, Menlo, monospace;">verify()</code></h3>
-      <p class="text-[14.5px]" style="color: var(--dim);">Confirm file integrity against SHA-2, SHA-3, and BLAKE2s checksums with drag-and-drop simplicity.</p>
-      <a class="inline-block mt-4 text-[14px] font-semibold no-underline" style="color: var(--purple-light);" href="/tools/hash-verifier/">Verify a file →</a>
-    </div>
-    <div class="card p-7">
-      <span class="tool-id">TOOL-02</span>
-      <div class="w-11 h-11 rounded-lg flex items-center justify-center text-xl mb-4"
-           style="background: rgba(109,40,217,.12); border: 1px solid var(--edge);">⌘</div>
-      <h3 class="text-[16.5px] font-bold mb-2">Password Generator <code style="color: var(--cyan); font-size: 13px; font-family: ui-monospace, Menlo, monospace;">generate()</code></h3>
-      <p class="text-[14.5px]" style="color: var(--dim);">Cryptographically random passwords and EFF diceware passphrases, generated locally.</p>
-      <a class="inline-block mt-4 text-[14px] font-semibold no-underline" style="color: var(--purple-light);" href="/tools/password-generator/">Generate →</a>
-    </div>
-    <div class="card p-7">
-      <span class="tool-id">TOOL-03</span>
-      <div class="w-11 h-11 rounded-lg flex items-center justify-center text-xl mb-4"
-           style="background: rgba(109,40,217,.12); border: 1px solid var(--edge);">◈</div>
-      <h3 class="text-[16.5px] font-bold mb-2">Strength Analyzer <code style="color: var(--cyan); font-size: 13px; font-family: ui-monospace, Menlo, monospace;">analyze()</code></h3>
-      <p class="text-[14.5px]" style="color: var(--dim);">Pattern-aware entropy scoring that knows “P@ssw0rd123” is weak, whatever the length says.</p>
-      <a class="inline-block mt-4 text-[14px] font-semibold no-underline" style="color: var(--purple-light);" href="/tools/strength-analyzer/">Analyze →</a>
-    </div>
+  <!-- learn teaser: § feature rows -->
+  <div class="section-label"><span><em>//</em> from the guides</span><span>§ 01 – § 06</span></div>
+  <section class="mb-20">
+    {[
+      ['01', 'Encryption vs. hashing', '— they are not the same thing', 'One is reversible with a key, one is a one-way fingerprint. The most commonly confused distinction in security.', '/learn/01-encryption-vs-hashing/'],
+      ['02', 'What makes a password strong', '', 'Entropy, dictionaries, and why six random words beat a mangled quote.', '/learn/03-what-makes-a-password-strong/'],
+      ['03', 'Threat modeling for normal people', '', 'Before tools: decide who you\'re hiding from. Everything else follows from that answer.', '/learn/06-threat-modeling-basics/'],
+    ].map(([n, title, tail, desc, href]) => (
+      <a href={href} class="grid grid-cols-[auto_1fr] gap-6 py-6 border-t no-underline last:border-b hover:bg-[rgba(109,40,217,.04)] transition-colors" style="border-color: var(--line); align-items: baseline;">
+        <span class="text-[12.5px]" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">§ <b style="color: var(--purple-light);">{n}</b></span>
+        <div>
+          <h4 class="font-medium text-[16px]" style="color: var(--text);">{title}{tail && <code class="ml-2 text-[13px]" style="color: var(--cyan); font-family: ui-monospace, Menlo, monospace;">{tail}</code>}</h4>
+          <p class="mt-1.5 text-[13.5px]" style="color: var(--dim);">{desc}</p>
+        </div>
+      </a>
+    ))}
   </section>
 </Base>

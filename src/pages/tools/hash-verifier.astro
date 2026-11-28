@@ -9,7 +9,7 @@ import Base from '../../layouts/Base.astro';
 
     <div class="card p-7 mt-8">
       <!-- drop zone -->
-      <div id="dropZone" class="rounded-lg border-2 border-dashed py-10 text-center transition-colors mb-6"
+      <div id="dropZone" class="border-2 border-dashed py-10 text-center transition-colors mb-6"
            style="border-color: var(--edge);">
         <p class="text-[16px] font-semibold" id="dzLabel">Drag & drop a file here</p>
         <p class="text-[13px] mt-1" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">— or —</p>
@@ -22,9 +22,9 @@ import Base from '../../layouts/Base.astro';
       <div class="mb-6">
         <label class="block text-[13px] mb-2" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">// expected hash (paste to auto-compare)</label>
         <input id="expected" type="text" placeholder="e.g. 2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
-               class="w-full rounded-md px-4 py-3 text-[14px] outline-none focus:border-[color:var(--purple)] transition-colors"
+               class="w-full px-4 py-3 text-[14px] outline-none focus:border-[color:var(--purple)] transition-colors"
                style="border: 1px solid var(--edge); background: rgba(1,1,4,.7); color: var(--text); font-family: ui-monospace, Menlo, monospace;" />
-        <div id="matchBanner" class="hidden mt-3 px-4 py-3 rounded-md text-[15px] font-bold"></div>
+        <div id="matchBanner" class="hidden mt-3 px-4 py-3 text-[15px] font-bold"></div>
       </div>
 
       <!-- results -->
@@ -74,7 +74,7 @@ import Base from '../../layouts/Base.astro';
       for (const [name, fn, legacy] of ALGOS) {
         const digest = hex(fn(await source()));
         const row = document.createElement('div');
-        row.className = 'row rounded-md border px-4 py-3 flex items-center justify-between gap-4';
+        row.className = 'row border px-4 py-3 flex items-center justify-between gap-4';
         row.style.borderColor = legacy ? 'var(--line)' : 'var(--edge)';
         row.style.background = legacy ? 'rgba(232,121,249,.04)' : 'rgba(1,1,4,.6)';
         const label = `${name}${legacy ? ' ⚠ legacy' : ''}`;
@@ -84,7 +84,7 @@ import Base from '../../layouts/Base.astro';
           <span class="text-[13.5px] shrink-0" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">${label}</span>
           <code class="text-[12.5px] truncate" style="color: var(--cyan); font-family: ui-monospace, Menlo, monospace;">${truncated}</code>
           ${match}
-          <button class="cp shrink-0 px-2 py-0.5 text-[11px] rounded border" style="border-color: var(--edge); color: var(--dim); font-family: ui-monospace, Menlo, monospace;">copy</button>`;
+          <button class="cp shrink-0 px-2 py-0.5 text-[11px] border" style="border-color: var(--edge); color: var(--dim); font-family: ui-monospace, Menlo, monospace;">copy</button>`;
         row.querySelector('.cp').addEventListener('click', async () => {
           await navigator.clipboard.writeText(digest);
           row.querySelector('.cp').textContent = '✓';
