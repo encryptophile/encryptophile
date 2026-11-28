@@ -2,6 +2,6 @@
 name: Lumo
 url: https://lumo.proton.me
 category: ai
-blurb: "Proton's privacy-focused AI assistant with zero-access encryption on chat history and skills that run against your local files. The privacy bar AI vendors should be measured against."
+blurb: "Proton's privacy-focused AI assistant — the most privacy-conscious of the mainstream options. Caveat, stated plainly: it is still a cloud service, chats are processed server-side (encryption protects storage, not processing), and privacy-convenient is not privacy-equal to running models locally."
 draft: false
 ---
