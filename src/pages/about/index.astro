@@ -1,10 +1,76 @@
 ---
 import Base from '../../layouts/Base.astro';
 ---
-<Base title="About — encryptophile">
-  <section class="max-w-[780px] mx-auto text-center py-24">
-    <span class="chip">// status: in_development</span>
-    <h1 class="text-4xl font-extrabold mt-6">About</h1>
-    <p class="mt-4 text-lg" style="color: var(--dim);">Content is on the way.</p>
+<Base title="About — encryptophile" description="An independent, pseudonymous privacy education project. All tools run client-side. No analytics, no accounts, no data collection.">
+  <section class="max-w-[780px] mx-auto py-14">
+    <span class="chip">// about: pseudonymous by design</span>
+    <h1 class="text-4xl font-extrabold mt-4">About</h1>
+
+    <div class="mt-10 [&_p]:text-[16.5px] [&_p]:leading-[1.75] [&_p]:mt-4 [&_a]:text-[var(--cyan)] [&_a]:underline [&_a]:decoration-[var(--edge)]">
+      <p>
+        <strong>encryptophile</strong> is an independent, pseudonymous privacy education project:
+        plain-language cryptography guides, plus a tight set of tools that run entirely in your browser.
+        No CMS, no backend, no accounts.
+      </p>
+      <p>
+        The premise is simple: understanding security shouldn't require a computer science degree,
+        and using it shouldn't require trusting anyone — including the sites that teach it.
+        So everything here follows one rule: <strong>your data never leaves your machine.</strong>
+      </p>
+      <p>
+        The persona is a working sysadmin and security hobbyist who got tired of watching people
+        get burned by complexity theater, vendor marketing, and "military-grade" anything.
+        This site is the corrective: entropy math, honest threat models, tools you can verify.
+      </p>
+      <p>
+        Everything here is <a href="https://github.com/encryptophile/encryptophile">open source on GitHub</a>,
+        and every claim is meant to be checked. Trust, then verify.
+      </p>
+    </div>
+
+    <h2 class="text-[22px] font-bold mt-14 mb-4">How this site works</h2>
+    <div class="card p-7">
+      <div class="grid gap-4 text-[14.5px]" style="color: var(--dim);">
+        <div class="flex gap-4">
+          <span style="color: var(--cyan); font-family: ui-monospace, Menlo, monospace; flex-shrink: 0;">tools/</span>
+          <span>All computation runs client-side — Web Crypto API, no server round-trips. Your files and passwords never leave the browser.</span>
+        </div>
+        <div class="flex gap-4">
+          <span style="color: var(--cyan); font-family: ui-monospace, Menlo, monospace; flex-shrink: 0;">learn/</span>
+          <span>Six guides to the foundations of encryption and security, written for intelligent-but-new readers. No prerequisites, no fluff.</span>
+        </div>
+        <div class="flex gap-4">
+          <span style="color: var(--cyan); font-family: ui-monospace, Menlo, monospace; flex-shrink: 0;">favorites/</span>
+          <span>Curated tools used daily by the author, no affiliate links or sponsorships.</span>
+        </div>
+        <div class="flex gap-4">
+          <span style="color: var(--cyan); font-family: ui-monospace, Menlo, monospace; flex-shrink: 0;">this site/</span>
+          <span>Static, no analytics, no cookies, no trackers, no accounts, no forms, no logging. The server ships HTML; everything else happens on your machine.</span>
+        </div>
+      </div>
+      <div class="mt-6 pt-5 border-t flex flex-wrap gap-2" style="border-color: var(--line);">
+        <span class="chip">// no cookies</span>
+        <span class="chip">// no analytics</span>
+        <span class="chip">// no accounts</span>
+        <span class="chip">// trust, then verify</span>
+      </div>
+    </div>
+
+    <h2 class="text-[22px] font-bold mt-14 mb-4">Colophon &amp; corrections</h2>
+    <div class="card p-7">
+      <p class="text-[14.5px]" style="color: var(--dim);">
+        Built with Astro and Tailwind CSS. Everything is <a href="https://github.com/encryptophile/encryptophile" style="color: var(--cyan);">open source</a> —
+        reading the code is the sincerest form of trust. Educational content can be imperfect;
+        if you spot an error, the GitHub repo is the fastest way to get it fixed.
+      </p>
+      <p class="text-[14.5px] mt-3" style="color: var(--dim);">
+        Nothing here is legal or professional advice for your specific situation. The tools are provided as-is, with the source code as their warranty.
+      </p>
+    </div>
+
+    <p class="mt-14 text-[13px]" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">
+      // encryptophile — est. 2018, rebuilt 2026<br/>
+      // an independent privacy education project
+    </p>
   </section>
 </Base>

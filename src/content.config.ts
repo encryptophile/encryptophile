@@ -16,7 +16,7 @@ const favorites = defineCollection({
   schema: z.object({
     name: z.string(),
     url: z.string().url(),
-    category: z.enum(['vpn', 'email', 'sync', 'distro', 'ai']),
+    category: z.enum(['vpn', 'email', 'sync', 'distro', 'ai', 'productivity']),
     blurb: z.string(),
     draft: z.boolean().default(true),
   }),
