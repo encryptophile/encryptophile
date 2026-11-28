@@ -1,10 +1,50 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const CATS = [
+  { id: 'vpn', label: 'VPNs', num: '01' },
+  { id: 'email', label: 'Email', num: '02' },
+  { id: 'sync', label: 'File Sync & Storage', num: '03' },
+  { id: 'distro', label: 'Linux Distros', num: '04' },
+  { id: 'ai', label: 'AI Tools', num: '05' },
+];
+
+const all = await getCollection('favorites');
+const byCat = (id) => all.filter((f) => f.data.category === id);
 ---
-<Base title="Favorites — encryptophile">
-  <section class="max-w-[780px] mx-auto text-center py-24">
-    <span class="chip">// status: in_development</span>
-    <h1 class="text-4xl font-extrabold mt-6">Favorites</h1>
-    <p class="mt-4 text-lg" style="color: var(--dim);">Content is on the way.</p>
+<Base title="Favorites — encryptophile" description="Curated tools I actually use and recommend — VPNs, email, file sync, Linux distros, and AI. No affiliate links.">
+  <section class="max-w-[980px] mx-auto py-14">
+    <span class="chip">// recommendations: curated, not sponsored</span>
+    <h1 class="text-4xl font-extrabold mt-4">Favorites</h1>
+    <p class="mt-3 text-lg" style="color: var(--dim);">
+      The tools I use and vouch for. No affiliate links, no sponsorships, no pay-for-placement.
+      Anything here earned its spot by being good.
+    </p>
+
+    {CATS.map((cat) => (
+      <div class="mt-12">
+        <div class="flex items-baseline justify-between mb-4">
+          <h2 class="text-[20px] font-bold">{cat.num}<span style="color: var(--purple);"> · </span>{cat.label}</h2>
+          <span class="text-[12px]" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">
+            // {byCat(cat.id).length} pick{byCat(cat.id).length === 1 ? '' : 's'}
+          </span>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          {byCat(cat.id).map((f) => (
+            <a href={f.data.url} target="_blank" rel="noopener noreferrer" class="card p-6 no-underline block" style="color: inherit;">
+              <span class="tool-id">{String(all.findIndex((x) => x.id === f.id) + 1).padStart(3, '0')}</span>
+              <h3 class="text-[17px] font-bold">{f.data.name}</h3>
+              <p class="mt-2 text-[14px]" style="color: var(--dim);">{f.data.blurb}</p>
+              <span class="inline-block mt-3 text-[12px] font-mono" style="color: var(--cyan);">{f.data.url.replace(/^https?:\/\//, '')} ↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+
+    <p class="mt-14 text-[13px]" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">
+      // inclusion = my opinion, formed by daily use. absence = not necessarily a knock on the tool.
+    </p>
   </section>
 </Base>

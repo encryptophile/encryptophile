@@ -2,7 +2,7 @@
 title: "Threat Modeling for Normal People"
 description: "Before tools: decide who you're hiding from. Security that doesn't match your threat model is theater — or worse, harm."
 order: 6
-draft: true
+draft: false
 ---
 
 Security advice fails most often not because it's wrong, but because it answers the wrong question. "Use Tor." "Never use Tor in personal browsing." "Encrypt everything." "Don't bother." All of these are correct — *for someone*. Threat modeling is how you become that someone on purpose.

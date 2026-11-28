@@ -2,7 +2,7 @@
 title: "Password Managers & Passkeys — The Same Problem, Two Generations"
 description: "Why reusing one decent password everywhere is worse than one terrible password, and how passkeys retire the whole concept of a shared secret."
 order: 5
-draft: true
+draft: false
 ---
 
 Human memory can't hold 100+ unique, strong passwords. That's not a personal failing — it's arithmetic. Password managers and passkeys are the two serious answers, and they attack the problem from opposite directions.

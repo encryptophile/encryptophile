@@ -2,7 +2,7 @@
 title: "Encryption vs. Hashing — They Are Not the Same Thing"
 description: "The most commonly confused distinction in security: one is reversible with a key, one is a one-way fingerprint."
 order: 1
-draft: true
+draft: false
 ---
 
 Encryption and hashing get used interchangeably all the time — by journalists, by vendors, occasionally by people who should know better. They're different tools doing different jobs, and confusing them leads to real mistakes, like believing a hashed password is safely "encrypted" or that a hash can be decrypted back into a file.

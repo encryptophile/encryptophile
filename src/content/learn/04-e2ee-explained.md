@@ -2,7 +2,7 @@
 title: "End-to-End Encryption, Explained"
 description: "What E2EE actually guarantees, what it deliberately doesn't, and how to tell when a product's 'encryption' isn't it."
 order: 4
-draft: true
+draft: false
 ---
 
 "E2EE" is the gold-standard marketing term in privacy tech — which means it's also the most abused. Products claim it while routing keys through their servers, or claim it while their client parses every message before encrypting it. Understanding the one diagram that defines E2EE immunizes you against all of them.

@@ -2,7 +2,7 @@
 title: "Symmetric vs. Asymmetric — Why We Need Both"
 description: "Shared keys are fast but create a delivery problem. Key pairs solve delivery, slowly. Modern encryption uses both at once."
 order: 2
-draft: true
+draft: false
 ---
 
 Strip away the jargon and there are exactly two ways to arrange keys for encryption. Understanding both — and why nearly everything you use daily combines them — explains most of how modern secure communication actually works.

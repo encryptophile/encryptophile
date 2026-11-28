@@ -2,7 +2,7 @@
 title: "What Makes a Password Strong"
 description: "Length lies less than complexity rules. Entropy, dictionaries, and why six random words beat a mangled quote."
 order: 3
-draft: true
+draft: false
 ---
 
 Every "password rejected: must contain a symbol" prompt you've ever cursed was built on 2003-era advice that its own author has since apologized for. Here's the actual math of password strength — and why it's simpler than the rules pretend.
