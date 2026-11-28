@@ -1,10 +1,25 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const entries = (await getCollection('learn'))
+  .sort((a, b) => a.data.order - b.data.order);
 ---
-<Base title="Learn — encryptophile">
-  <section class="max-w-[780px] mx-auto text-center py-24">
-    <span class="chip">// status: in_development</span>
-    <h1 class="text-4xl font-extrabold mt-6">Learn</h1>
-    <p class="mt-4 text-lg" style="color: var(--dim);">Content is on the way.</p>
+<Base title="Learn — encryptophile" description="Six plain-language guides to the foundations of encryption and security.">
+  <section class="max-w-[860px] mx-auto py-14">
+    <span class="chip">// learn: foundations</span>
+    <h1 class="text-4xl font-extrabold mt-4">Learn</h1>
+    <p class="mt-3 text-lg" style="color: var(--dim);">Six guides, in reading order. No prerequisites, no fluff.</p>
+
+    <div class="grid gap-3 mt-8">
+      {entries.map((e) => (
+        <a href={`/learn/${e.slug}/`} class="card p-6 no-underline block" style="color: inherit;">
+          <div class="flex items-baseline justify-between gap-4">
+            <h2 class="text-[18px] font-bold">{String(e.data.order).padStart(2, '0')} · {e.data.title}</h2>
+          </div>
+          <p class="mt-1 text-[14.5px]" style="color: var(--dim);">{e.data.description}</p>
+        </a>
+      ))}
+    </div>
   </section>
 </Base>

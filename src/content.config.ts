@@ -1,7 +1,8 @@
 import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
 
 const learn = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.md', base: './src/content/learn' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -11,7 +12,7 @@ const learn = defineCollection({
 });
 
 const favorites = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.md', base: './src/content/favorites' }),
   schema: z.object({
     name: z.string(),
     url: z.string().url(),

@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('learn');
+  return entries.map((e) => ({ params: { id: e.id }, props: { entry: e } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const all = (await getCollection('learn')).sort((a, b) => a.data.order - b.data.order);
+const idx = all.findIndex((e) => e.id === entry.id);
+const prev = all[idx - 1];
+const next = all[idx + 1];
+---
+<Base title={`${entry.data.title} — encryptophile`} description={entry.data.description}>
+  <article class="max-w-[740px] mx-auto py-14">
+    <span class="chip">// guide {String(entry.data.order).padStart(2, '0')} / 06</span>
+    <h1 class="text-4xl font-extrabold mt-4 leading-tight">{entry.data.title}</h1>
+    <p class="mt-3 text-lg" style="color: var(--dim);">{entry.data.description}</p>
+
+    <div class="mt-10 [&_h2]:text-[24px] [&_h2]:font-bold [&_h2]:mt-10 [&_h2]:mb-3
+      [&_p]:text-[16.5px] [&_p]:leading-[1.75] [&_p]:mt-4
+      [&_a]:text-[var(--cyan)] [&_a]:underline [&_a]:decoration-[var(--edge)]
+      [&_code]:text-[var(--cyan)] [&_code]:text-[14px] [&_code]:font-mono
+      [&_pre]:mt-5 [&_pre]:mb-5 [&_pre]:p-5 [&_pre]:rounded-lg [&_pre]:text-[13px] [&_pre]:font-mono [&_pre]:overflow-x-auto
+      [&_pre]:bg-[rgba(1,1,4,0.7)] [&_pre]:border [&_pre]:border-[var(--edge)]
+      [&_li]:text-[16.5px] [&_li]:leading-[1.75] [&_li]:mt-2 [&_ol]:mt-4 [&_ol]:pl-6 [&_ol]:list-decimal [&_ul]:mt-4 [&_ul]:pl-6 [&_ul]:list-disc">
+      <Content />
+    </div>
+
+    <nav class="flex justify-between gap-4 mt-14 pt-6 border-t" style="border-color: var(--line);">
+      {prev ? (
+        <a href={`/learn/${prev.id}/`} class="no-underline" style="color: var(--purple-light);">
+          ← {String(prev.data.order).padStart(2, '0')} · {prev.data.title}
+        </a>
+      ) : <span></span>}
+      {next ? (
+        <a href={`/learn/${next.id}/`} class="no-underline text-right" style="color: var(--purple-light);">
+          {String(next.data.order).padStart(2, '0')} · {next.data.title} →
+        </a>
+      ) : <span></span>}
+    </nav>
+  </article>
+</Base>
