@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Hybrid — Violet Ledger (E palette × C structure)</title>
+<style>
+:root{
+  /* Direction E tokens (production) */
+  --bg:#030206; --grid:rgba(109,40,217,.03);
+  --panel:rgba(1,1,4,.66); --panel2:rgba(2,1,7,.58);
+  --purple:#6d28d9; --purple-light:#9d7bf5; --glow:rgba(109,40,217,.30);
+  --cyan:#5eead4; --text:#e9e3f8; --dim:#8a7fb0; --line:#171030; --edge:#2b2150;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);
+  font-family:Inter,-apple-system,"Segoe UI",sans-serif;line-height:1.65;min-height:100vh;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:48px 48px}
+.wrap{max-width:1120px;margin:0 auto;padding:28px}   /* C's wider stage */
+
+/* — C's uppercase tracked chrome, wearing E's colors — */
+header{display:flex;align-items:center;justify-content:space-between;padding:26px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:15px}
+.wordmark{font-size:15px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--text)}
+.wordmark b{color:var(--purple-light);font-weight:600}
+nav{display:flex;gap:34px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+nav a{color:inherit;text-decoration:none;position:relative;transition:color .15s}
+nav a:hover{color:var(--cyan)}
+
+/* C's meta tag-bar, E's voice */
+.tag-bar{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);
+  padding:10px 0;border-bottom:1px solid var(--line);
+  font-family:ui-monospace,Menlo,monospace}
+.tag-bar .on{color:var(--cyan)}
+
+/* C's split hero: light-weight giant type + framed blueprint panel */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;padding:84px 0 72px;align-items:center}
+.kicker{font-size:11px;letter-spacing:.30em;text-transform:uppercase;color:var(--purple-light);margin-bottom:24px}
+h1{font-size:clamp(38px,5vw,62px);font-weight:300;line-height:1.06;letter-spacing:-.015em;color:var(--text)}
+h1 b{font-weight:600;color:var(--purple-light);text-shadow:0 0 30px rgba(109,40,217,.45)}
+h1 i{font-style:normal;color:var(--cyan)}
+.sub{color:var(--dim);font-size:16.5px;margin-top:24px;max-width:460px}
+.cta{margin-top:36px;display:flex;gap:14px}
+.btn{display:inline-block;padding:13px 32px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;transition:all .2s}
+.btn-solid{color:#fff;background:var(--purple);box-shadow:0 0 24px var(--glow);border:1px solid transparent}
+.btn-solid:hover{transform:translateY(-2px);box-shadow:0 0 36px var(--glow)}
+.btn-line{color:var(--text);border:1px solid var(--edge)}   /* C: square corners, no radius */
+.btn-line:hover{border-color:var(--purple-light);background:rgba(109,40,217,.08)}
+
+/* E's trust stats — C's tabular hairline treatment */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-top:38px}
+.trust div{padding:14px 10px;text-align:center;border-right:1px solid var(--line)}
+.trust div:last-child{border-right:none}
+.trust b{display:block;font-size:19px;font-weight:700;color:var(--cyan)}
+.trust span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+  font-family:ui-monospace,Menlo,monospace}
+
+/* C's blueprint art panel — recolored to violet grid + cyan sweep */
+.art{position:relative;height:400px;border:1px solid var(--line);overflow:hidden;
+  background:var(--panel);backdrop-filter:blur(10px)}   /* E's glass */
+.art-lines{position:absolute;inset:0;opacity:.55;
+  background-image:linear-gradient(rgba(109,40,217,.10) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(109,40,217,.10) 1px,transparent 1px);
+  background-size:44px 44px}                            /* C grid, purple tint */
+.sweep{position:absolute;left:0;right:0;top:42%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(94,234,212,.55),transparent)}  /* cyan sweep */
+.coord{position:absolute;color:var(--dim);font-size:10px;letter-spacing:.14em;
+  font-family:ui-monospace,Menlo,monospace;text-transform:uppercase}
+.lock{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.95;
+  filter:drop-shadow(0 0 26px rgba(109,40,217,.35))}
+
+/* C's numbered strip — E's glass cards inside */
+.section-label{display:flex;justify-content:space-between;align-items:baseline;
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);
+  margin:0 0 16px;font-family:ui-monospace,Menlo,monospace}
+.section-label em{font-style:normal;color:var(--purple-light)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);
+  background:var(--panel);backdrop-filter:blur(10px);margin-bottom:72px}
+.tool{padding:32px 30px;border-right:1px solid var(--line);position:relative}
+.tool:last-child{border-right:none}
+.tool::before{content:'';position:absolute;top:-1px;left:-1px;width:44px;height:2px;   /* E gradient tick on C's frame */
+  background:linear-gradient(90deg,var(--purple),var(--cyan))}
+.num{color:var(--dim);font-size:11px;letter-spacing:.22em;margin-bottom:14px;
+  font-family:ui-monospace,Menlo,monospace}
+.num b{color:var(--cyan);font-weight:600}
+.tool h3{font-size:16.5px;font-weight:600;margin-bottom:9px}
+.tool h3 code{color:var(--cyan);font-size:12.5px;font-family:ui-monospace,Menlo,monospace;margin-left:7px;font-weight:500}
+.tool p{color:var(--dim);font-size:13.5px}
+.tool a{display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--purple-light);text-decoration:none}
+.tool a:hover{color:var(--cyan)}
+
+/* C's § feature rows — the Learn teaser */
+.feature{display:grid;grid-template-columns:auto 1fr;gap:24px;padding:24px 0;
+  border-top:1px solid var(--line);align-items:baseline}
+.feature:last-of-type{border-bottom:1px solid var(--line)}
+.fnum{color:var(--dim);font-size:12.5px;font-family:ui-monospace,Menlo,monospace}
+.fnum b{color:var(--purple-light)}
+.feature h4{font-weight:500;font-size:16px;color:var(--text)}
+.feature h4 code{color:var(--cyan);font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.feature p{color:var(--dim);font-size:13.5px;margin-top:5px;max-width:680px}
+
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);
+  font-size:11.5px;letter-spacing:.1em;display:flex;justify-content:space-between;text-transform:uppercase}
+footer .mono{font-family:ui-monospace,Menlo,monospace}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:36px}.art{height:320px}
+  .strip{grid-template-columns:1fr}.tool{border-right:none;border-bottom:1px solid var(--line)}
+  .trust{grid-template-columns:repeat(2,1fr)}.trust div:nth-child(2){border-right:none}}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+  <div class="brand">
+    <svg width="44" height="44" viewBox="0 0 238.125 238.125">
+      <g transform="translate(0,-58.874986)">
+        <path fill="#6d28d9" d="M116.036720392 284.161720388C157.15467267 256.819804514 211.920636586 233.752322278 225.963368657 199.199498967C244.395282245 153.846863888 191.66818314 116.168452993 155.98811887 129.483760484C133.64719084 137.821084201 117.001079281 154.74517187 117.075998329 167.936033506C115.261760821 145.219459059 96.5808964593 124.704303652 65.6653880016 126.161720388C10.662931188 128.754628254 -3.39986132888 177.972714333 15.0367203924 211.475766351C45.1010555538 265.943796756 102.176676537 225.16386366 116.036720392 284.161720388Z"/>
+        <path fill="none" stroke="#6d28d9" stroke-width="28.47857857" stroke-linecap="round" d="m 66.650818,134.55719 c 0,-65.788484 104.823342,-65.817521 104.823342,0 v -1.19571"/>
+        <g transform="matrix(0.89781952,0,0,0.89781952,58.367073,6.5164171)">
+          <circle fill="#030206" cx="107.42085" cy="201.29396" r="14.049144"/>
+          <path fill="#030206" d="M90.0350021684 242.160002164L125.964045193 242.160002164L108.566827561 202.160002164Z"/>
+        </g>
+      </g>
+    </svg>
+    <div class="wordmark">encrypt<b>ophile</b></div>
+  </div>
+  <nav><a href="#">Learn</a><a href="#">Tools</a><a href="#">Favorites</a><a href="#">About</a></nav>
+</header>
+
+<div class="tag-bar">
+  <span>// encryption, explained</span>
+  <span class="on">no cookies · no trackers · everything client-side</span>
+</div>
+
+<section class="hero">
+  <div>
+    <div class="kicker">A quiet study of cryptography</div>
+    <h1>Understand encryption.<br/><b>Trust nothing</b> <i>implicit.</i></h1>
+    <p class="sub">Plain-language cryptography education paired with tools that never touch a server. Learn it, then use it — right here.</p>
+    <div class="cta"><a class="btn btn-solid" href="#">Enter the tools</a><a class="btn btn-line" href="#">Read the guides</a></div>
+    <div class="trust">
+      <div><b>0</b><span>network calls</span></div>
+      <div><b>0</b><span>cookies</span></div>
+      <div><b>0</b><span>accounts</span></div>
+      <div><b>100%</b><span>open source</span></div>
+    </div>
+  </div>
+  <div class="art">
+    <div class="art-lines"></div>
+    <div class="sweep"></div>
+    <span class="coord" style="top:12px;left:14px">042° · no network</span>
+    <span class="coord" style="bottom:12px;right:14px">sha-256 / blake2s / aes-256</span>
+    <span class="coord" style="bottom:12px;left:14px">esc: local_machine</span>
+    <div class="lock"><svg width="170" height="170" viewBox="0 0 238.125 238.125">
+      <g transform="translate(0,-58.874986)">
+        <path fill="#6d28d9" d="M116.036720392 284.161720388C157.15467267 256.819804514 211.920636586 233.752322278 225.963368657 199.199498967C244.395282245 153.846863888 191.66818314 116.168452993 155.98811887 129.483760484C133.64719084 137.821084201 117.001079281 154.74517187 117.075998329 167.936033506C115.261760821 145.219459059 96.5808964593 124.704303652 65.6653880016 126.161720388C10.662931188 128.754628254 -3.39986132888 177.972714333 15.0367203924 211.475766351C45.1010555538 265.943796756 102.176676537 225.16386366 116.036720392 284.161720388Z"/>
+        <path fill="none" stroke="#6d28d9" stroke-width="28.47857857" stroke-linecap="round" d="m 66.650818,134.55719 c 0,-65.788484 104.823342,-65.817521 104.823342,0 v -1.19571"/>
+        <g transform="matrix(0.89781952,0,0,0.89781952,58.367073,6.5164171)">
+          <circle fill="#030206" cx="107.42085" cy="201.29396" r="14.049144"/>
+          <path fill="#030206" d="M90.0350021684 242.160002164L125.964045193 242.160002164L108.566827561 202.160002164Z"/>
+        </g>
+      </g>
+    </svg></div>
+  </div>
+</section>
+
+<div class="section-label"><span><em>//</em> built-in tools</span><span>free_forever = true</span></div>
+<section class="strip">
+  <div class="tool"><div class="num"><b>01</b> / VERIFY</div>
+    <h3>Hash Verifier<code>verify()</code></h3>
+    <p>Confirm file integrity against SHA-2, SHA-3, and BLAKE2s checksums with drag-and-drop simplicity.</p>
+    <a href="#">Verify a file →</a></div>
+  <div class="tool"><div class="num"><b>02</b> / GENERATE</div>
+    <h3>Password Generator<code>generate()</code></h3>
+    <p>Cryptographically random passwords and EFF diceware passphrases, generated locally.</p>
+    <a href="#">Generate →</a></div>
+  <div class="tool"><div class="num"><b>03</b> / ANALYZE</div>
+    <h3>Strength Analyzer<code>analyze()</code></h3>
+    <p>Pattern-aware entropy scoring that knows "P@ssw0rd123" is weak, whatever the length says.</p>
+    <a href="#">Analyze →</a></div>
+</section>
+
+<div class="section-label"><span><em>//</em> from the guides</span><span>§ 01 – § 06</span></div>
+<section>
+  <div class="feature"><span class="fnum">§ <b>01</b></span>
+    <div><h4>Encryption vs. hashing <code>— they are not the same thing</code></h4>
+      <p>One is reversible with a key, one is a one-way fingerprint. The most commonly confused distinction in security.</p></div></div>
+  <div class="feature"><span class="fnum">§ <b>02</b></span>
+    <div><h4>What makes a password strong</h4>
+      <p>Entropy, dictionaries, and why the 12-character gibberish rule beats the 20-character quote.</p></div></div>
+  <div class="feature"><span class="fnum">§ <b>03</b></span>
+    <div><h4>Threat modeling for normal people</h4>
+      <p>Before tools: decide who you're hiding from. Everything else follows from that answer.</p></div></div>
+</section>
+
+<footer>
+  <span>encryptophile — est. 2018 · rebuilt 2026</span>
+  <span class="mono">// no cookies · no analytics · no accounts</span>
+</footer>
+</div></body></html>
