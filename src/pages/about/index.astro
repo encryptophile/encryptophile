@@ -6,6 +6,16 @@ import Base from '../../layouts/Base.astro';
     <span class="chip">// about: pseudonymous by design</span>
     <h1 class="text-4xl font-extrabold mt-4">About</h1>
 
+    <div class="card p-6 mt-8">
+      <p class="text-[15px]" style="font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;">
+        <strong style="color: var(--cyan);">encryptophile</strong> <span style="color: var(--dim);">/ɛnˈkrɪptəfaɪl/ · noun</span>
+      </p>
+      <p class="text-[15px] mt-2" style="color: var(--text);">
+        <em>encrypt</em> + <em>-phile</em> (from Greek <em>philos</em>, "loving") — <strong>one who loves encryption.</strong>
+        Not "cryptophile": crypts are for vampires and buried treasure. Encryption is the thing worth loving.
+      </p>
+    </div>
+
     <div class="mt-10 [&_p]:text-[16.5px] [&_p]:leading-[1.75] [&_p]:mt-4 [&_a]:text-[var(--cyan)] [&_a]:underline [&_a]:decoration-[var(--edge)]">
       <p>
         <strong>encryptophile</strong> is an independent, pseudonymous privacy education project:
@@ -68,7 +78,17 @@ import Base from '../../layouts/Base.astro';
       </p>
     </div>
 
-    <p class="mt-14 text-[13px]" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">
+    <div class="card p-6 mt-14">
+      <p class="text-[15px]" style="color: var(--text);">
+        This site was built as a collaboration between <strong>encryptophile</strong> and
+        <strong>Lumo</strong>, the privacy-focused AI assistant from
+        <a href="https://proton.me" style="color: var(--cyan);">Proton</a> —
+        a human who cares about encryption and an AI that respected the brief:
+        everything client-side, nothing collected.
+      </p>
+    </div>
+
+    <p class="mt-10 text-[13px]" style="color: var(--dim); font-family: ui-monospace, Menlo, monospace;">
       // encryptophile — est. 2018, rebuilt 2026<br/>
       // an independent privacy education project
     </p>
