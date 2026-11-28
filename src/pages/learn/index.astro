@@ -13,7 +13,7 @@ const entries = (await getCollection('learn'))
 
     <div class="grid gap-3 mt-8">
       {entries.map((e) => (
-        <a href={`/learn/${e.slug}/`} class="card p-6 no-underline block" style="color: inherit;">
+        <a href={`/learn/${e.id}/`} class="card p-6 no-underline block" style="color: inherit;">
           <div class="flex items-baseline justify-between gap-4">
             <h2 class="text-[18px] font-bold">{String(e.data.order).padStart(2, '0')} · {e.data.title}</h2>
           </div>

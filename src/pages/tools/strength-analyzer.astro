@@ -42,8 +42,9 @@ import Base from '../../layouts/Base.astro';
     import { adjacencyGraphs } from '@zxcvbn-ts/language-common';
     import { dictionary, translations } from '@zxcvbn-ts/language-en';
 
-    Options.setOptions({ dictionary: { ...dictionary }, adjacencyGraphs, translations });
-    const zxcvbn = new ZxcvbnFactory().create();
+    const zxcvbnOptions = new Options();
+    zxcvbnOptions.setOptions({ dictionary: { ...dictionary }, adjacencyGraphs, translations });
+    const zxcvbn = new ZxcvbnFactory(zxcvbnOptions);
 
     const $ = (id) => document.getElementById(id);
     const LEVELS = [
@@ -82,7 +83,7 @@ import Base from '../../layouts/Base.astro';
       $('scoreBar').style.background = lvl.bg;
       const bits = Math.log2(r.guesses);
       $('entropyLabel').textContent = `entropy: ~${bits.toFixed(0)} bits · guesses: ${humanGuesses(r.guesses)}`;
-      const secs = r.crackTimesSeconds.offlineSlowHashing1e4PerSecond;
+      const secs = r.crackTimes?.offlineSlowHashingXPerSecond?.seconds ?? r.guesses / 1e4;
       $('crackLabel').textContent = `// offline attack @ 10k guesses/sec: ${crackTimeStr(secs)}`;
 
       const fb = $('feedback');
